@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+__azurite_db*__.json
+__queuestorage__
+.pytest_cache
+data/*
+!data/readme.md
