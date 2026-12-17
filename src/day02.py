@@ -16,11 +16,15 @@ def day_02_part_1(puzzle_input):
     for c in puzzle_input:
         moves += m[pointer][c]
         pointer = c
-
     return moves
 
+def day_02_part_2(puzzle_input):
+    pointer = "r"
+    rearranged = ""
+    moves = 0
+    return moves, rearranged
 
 if __name__ == "__main__":
     puzzle_input = read_input_text(2)
     print(day_02_part_1(puzzle_input))
-    # print(day_02_part_2(puzzle_input))
+    print(day_02_part_2(puzzle_input))
