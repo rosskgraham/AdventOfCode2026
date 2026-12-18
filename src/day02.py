@@ -1,6 +1,6 @@
-from shared.puzzle_input_utils import read_input_text
+from shared.puzzle_input_utils import read_input_text, str_to_list_str
 
-m = {
+position_instruction_map = {
     "r": {"r": 6, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5},
     "o": {"r": 5, "o": 6, "y": 1, "g": 2, "b": 3, "v": 4},
     "y": {"r": 4, "o": 5, "y": 6, "g": 1, "b": 2, "v": 3},
@@ -10,21 +10,36 @@ m = {
 }
 
 
-def day_02_part_1(puzzle_input):
+def day_02_part_1(puzzle_input: list[str]):
     pointer = "r"
     moves = 0
     for c in puzzle_input:
-        moves += m[pointer][c]
+        moves += position_instruction_map[pointer][c]
         pointer = c
     return moves
 
-def day_02_part_2(puzzle_input):
+
+def day_02_part_2(puzzle_input: list[str]):
     pointer = "r"
-    rearranged = ""
-    moves = 0
-    return moves, rearranged
+    rearranged = []
+    total_moves = 0
+    while puzzle_input:
+        next_instruction, moves = max(
+            [
+                (k, v)
+                for k, v in position_instruction_map[pointer].items()
+                if k in puzzle_input
+            ],
+            key=lambda x: x[1],
+        )
+        remove_ix = puzzle_input.index(next_instruction)
+        pointer = puzzle_input.pop(remove_ix)
+        total_moves += moves
+        rearranged.append(next_instruction)
+    return total_moves, "".join(rearranged)
+
 
 if __name__ == "__main__":
-    puzzle_input = read_input_text(2)
-    print(day_02_part_1(puzzle_input))
-    print(day_02_part_2(puzzle_input))
+    puzzle_input = str_to_list_str(read_input_text(2))
+    print("Part 1:", day_02_part_1(puzzle_input))
+    print("Part 2:", day_02_part_2(puzzle_input)[0])
